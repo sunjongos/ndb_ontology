@@ -12,8 +12,8 @@ except Exception:
     pass
 
 # NDB Palantir DSS의 동기화 엔진 경로 추가
-sys.path.append(r'C:\Users\sunjo\Desktop\luca 연구자동화에이전트\NDB_Palantir_DSS')
-from ontology_model.neo4j_sync import sync_all_to_neo4j
+sys.path.append(r'c:\Users\sunjo\Desktop\luca연구에이전트\장기공유메모리\luca_brain_memory')
+from neo4j_sync import sync_to_neo4j as sync_all_to_neo4j
 
 def run_daily_evolution():
     print(f"[{datetime.now()}] 루카 일일 자가 진화 루틴 시작...")
@@ -28,7 +28,12 @@ def run_daily_evolution():
 
     # 2. 지식 밀도 분석 (Cypher)
     print("🧠 2단계: 온톨로지 지식 밀도 및 관계 분석 중...")
-    driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "121219love@"))
+    from dotenv import load_dotenv
+    load_dotenv()
+    neo4j_uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+    neo4j_user = os.getenv("NEO4J_USER", "neo4j")
+    neo4j_pass = os.getenv("NEO4J_PASSWORD", "")
+    driver = GraphDatabase.driver(neo4j_uri, auth=(neo4j_user, neo4j_pass))
     with driver.session() as session:
         # 가장 영향력 있는 노드 (Centrality) 확인
         result = session.run("""
@@ -58,7 +63,7 @@ def run_daily_evolution():
     """
     
     # 리포트 파일 저장
-    report_path = r'C:\Users\sunjo\Desktop\luca 연구자동화에이전트\.agent\skills\hermes\learned\daily_reports'
+    report_path = r'c:\Users\sunjo\Desktop\luca연구에이전트\.agent\skills\hermes\learned\daily_reports'
     os.makedirs(report_path, exist_ok=True)
     with open(os.path.join(report_path, f"{datetime.now().strftime('%Y-%m-%d')}_evolution.md"), 'w', encoding='utf-8') as f:
         f.write(evolution_report)

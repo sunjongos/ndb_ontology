@@ -12,7 +12,15 @@ except Exception:
 def generate_ontology_dashboard():
     print("🌐 온톨로지 시각화 대시보드 생성 중...")
     
-    driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "121219love@"))
+    import os
+    from dotenv import load_dotenv
+    load_dotenv()
+    
+    neo4j_uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+    neo4j_user = os.getenv("NEO4J_USER", "neo4j")
+    neo4j_pass = os.getenv("NEO4J_PASSWORD", "")
+    
+    driver = GraphDatabase.driver(neo4j_uri, auth=(neo4j_user, neo4j_pass))
     nodes = []
     edges = []
     

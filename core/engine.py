@@ -1,14 +1,17 @@
 import requests
 import os
 from neo4j import GraphDatabase
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class NDBOntologyEngine:
     def __init__(self):
-        self.neo4j_uri = "bolt://localhost:7687"
-        self.neo4j_user = "neo4j"
-        self.neo4j_password = "121219love@"
+        self.neo4j_uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+        self.neo4j_user = os.getenv("NEO4J_USER", "neo4j")
+        self.neo4j_password = os.getenv("NEO4J_PASSWORD", "")
         self.memory_5050_url = "http://127.0.0.1:5050/memory"
-        self.obsidian_path = r"C:\Users\sunjo\Desktop\luca 연구자동화에이전트\Luca_Memory_Vault"
+        self.obsidian_path = r"c:\Users\sunjo\Desktop\luca연구에이전트\장기공유메모리\luca_brain_memory\Luca_Memory_Vault"
 
     def get_neo4j_context(self, keyword):
         """Neo4j에서 관련 노드와 관계를 추적합니다."""
